@@ -21,3 +21,5 @@ app.listen(SERVER_PORT, () => {
     console.log("Server Is Running...")
     runningServer()
 })
+
+export default app

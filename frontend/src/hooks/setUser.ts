@@ -18,7 +18,7 @@ const setUserFullNameUserNameAndUserProfileImage = (value: any, key: any) => {
 }
 
 const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
-    const endpoint = "http://localhost:5050"
+    const endpoint = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5050"
 
     e.preventDefault();
 

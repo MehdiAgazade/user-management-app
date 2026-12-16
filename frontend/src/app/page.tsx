@@ -11,7 +11,7 @@ const Page = () => {
     const [editId, setEditId] = useState<string | null>(null)
     const [formData, setFormData] = useState({ userName: "", userFullName: "" })
 
-    const endpoint = "http://localhost:5050"
+    const endpoint = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5050"
 
     useEffect(() => {
         axios.get(endpoint + "/users").then((res) => {

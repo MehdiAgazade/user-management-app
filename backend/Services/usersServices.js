@@ -31,7 +31,7 @@ export const createNewUsers = (req, res) => {
     const data = {
         userName: req.body.userName,
         userFullName: req.body.userFullName,
-        userProfileImage: req.file ? req.file.filename : ""
+        userProfileImage: req.file ? `data:${req.file.mimetype};base64,${req.file.buffer.toString("base64")}` : ""
     }
 
     usersModel.create(data).then(() => {

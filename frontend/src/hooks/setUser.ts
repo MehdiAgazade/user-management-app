@@ -40,6 +40,8 @@ const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
     }).then((res) => {
         console.log(res);
         window.location.reload()
+    }).catch((err) => {
+        alert(err.response?.status === 500 ? "Şəkil 2 MB-dan böyük ola bilər və ya server xətası var" : err.message)
     })
 }
 

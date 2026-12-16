@@ -124,7 +124,7 @@ const Page = () => {
                             user.map(({ _id, userName, userFullName, userProfileImage }) => {
                                 return <article className="user-card flex-wrap" key={_id}>
                                     <div className="card-image-wrap">
-                                        <img src={endpoint + "/public/" + userProfileImage} alt="userProfileImage" />
+                                        <img src={userProfileImage} alt="userProfileImage" />
                                     </div>
                                     <div className="user-details flex-1">
                                         <h2>{userFullName}</h2>

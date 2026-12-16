@@ -1,15 +1,8 @@
 import multer from "multer"
-import path from "path"
 
-const storage = multer.diskStorage({
-    destination: (req, file, cb) => {
-        cb(null, "./public")
-    },
-    filename: (req, file, cb) => {
-        const ext = path.extname(file.originalname)
-        const randomUserImageName = new Date().getTime()
-        cb(null, `${randomUserImageName}${ext}`)
-    },
+// Vercel-də diskə yazmaq olmur, ona görə şəkil yaddaşda saxlanılır
+export const upload = multer({
+    storage: multer.memoryStorage(),
+    limits: { fileSize: 2 * 1024 * 1024 },
+    fileFilter: (req, file, cb) => cb(null, file.mimetype.startsWith("image/")),
 })
-
-export const upload = multer({ storage })
